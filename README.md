@@ -1,7 +1,7 @@
 # KRL launch
 
 Dr Krishan Bir Chaudhary at the Pratyabartan Puja, Munshir Bheri, 17 and 18 October 2026.
-A one-scroll report in English, Hindi and Bangla. Preview only: not deployed, `noindex` on.
+Live at https://bks-national-president-visit-calcutta.vercel.app (English, Hindi, Bangla). `noindex` is still on.
 
 ## Folders
 
@@ -23,15 +23,17 @@ node tools/serve.mjs 5173
 Open http://localhost:5173 (add `?lang=hi` or `?lang=bn`).
 
 `build.py` copies only the media the page uses, makes poster frames for the clips,
-and checks every sentence against `drive/index.html` in all three languages.
-It fails if a line goes missing, if a `-copy` file, a motorcade clip, the red-carpet
-clip or the misnamed Deeksha file is referenced, or if Chaudhury / Bhattacharjee appears.
+and checks the copy (see below). It also fails if a `-copy` file, a motorcade clip,
+the red-carpet clip or the misnamed Deeksha file is referenced, or if Chaudhury /
+Bhattacharjee appears.
 
-## Films of this visit (Instagram, Facebook)
+## The words
 
-When the organisers send the three links, paste them into `FILMS` at the top of
-`src/site.js`, then rebuild. They play in place. The note and the empty slots disappear.
-Do not use the 2025 darshanarthi reels.
+The copy is the organisers' account of the Pratyabartan Durga Puja (Shashthi and Saptami,
+the Puja prangan, the integrated farm, the Krishi Ratna League). It lives in `src/index.html`
+as `data-en` / `data-hi` / `data-bn` on each line; `tools/copy_v2.py` records the rewrite from
+the first-draft report. `build.py` fails if a line is missing a language, or if photo-describing
+phrases ("not named", "no clock", "stamped", "bamboo pavilion") come back.
 
 ## Going live (only when Shobh says so)
 
