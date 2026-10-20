@@ -2,26 +2,17 @@
 (function () {
   "use strict";
 
-  /* Films of this visit. Paste the organisers' links here when they arrive:
-     Instagram reel or post URLs, Facebook video or post URLs. They play in place.
-     Do not use the 2025 darshanarthi reels (@kosh_stories, @nigampvlogs, @youfindgo).
-       { url: "https://www.instagram.com/reel/XXXXXXXXXXX/" },
-       { url: "https://www.facebook.com/<page>/videos/<id>/" }, */
-  var FILMS = [];
-
   var root = document.documentElement;
   var LANGS = ["en", "hi", "bn"];
   var STORE = "krl-launch-lang";
   var TITLES = {
-    en: "Dr Krishan Bir Chaudhary at Munshir Bheri",
-    hi: "मुंशीर भेड़ी में डॉ. कृष्ण बीर चौधरी",
-    bn: "মুন্সির ভেড়িতে ড. কৃষ্ণবীর চৌধুরী"
+    en: "BKS National President at the Pratyabartan Durga Puja",
+    hi: "प्रत्यावर्तन दुर्गा पूजा में भारतीय कृषक समाज के राष्ट्रीय अध्यक्ष",
+    bn: "প্রত্যাবর্তন দুর্গাপুজোয় ভারতীয় কৃষক সমাজের জাতীয় সভাপতি"
   };
   var UI = {
     prev: { en: "Previous", hi: "पिछला", bn: "আগের" },
-    next: { en: "Next", hi: "अगला", bn: "পরের" },
-    pending: { en: "Link to come", hi: "लिंक आना है", bn: "লিঙ্ক আসবে" },
-    film: { en: "Film of the visit", hi: "यात्रा की फ़िल्म", bn: "সফরের ভিডিও" }
+    next: { en: "Next", hi: "अगला", bn: "পরের" }
   };
   var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
   var AUTO_MS = 5500;
@@ -272,13 +263,6 @@
     $$("[data-aria-en]").forEach(function (node) {
       node.setAttribute("aria-label", node.getAttribute("data-aria-" + lang) || node.getAttribute("data-aria-en"));
     });
-    var badge = $("[data-badge-text]");
-    var kicker = $(".kicker");
-    if (badge && kicker) {
-      badge.textContent = kicker.textContent + " ✦ ";
-      badge.parentNode.setAttribute("textLength", "472");
-      badge.parentNode.setAttribute("lengthAdjust", "spacing");
-    }
     $$("[data-count]").forEach(function (n) { n.textContent = num(n._value != null ? n._value : 0); });
   }
 
@@ -316,7 +300,6 @@
       });
       buildDateline();
       reels.forEach(function (r) { r.relabel(); });
-      renderFilms();
       placePill();
       measureMast();
       if (anchor && anchor.node.isConnected) {
@@ -727,55 +710,6 @@
   document.addEventListener("play", function (e) {
     $$("video").forEach(function (v) { if (v !== e.target && !v.paused) v.pause(); });
   }, true);
-
-  /* ------------------------------------------------------------ Films of this visit */
-
-  var FILM_ICON = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="7"/><path d="M20 17.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>';
-
-  function embedSrc(raw) {
-    var u;
-    try { u = new URL(raw); } catch (e) { return null; }
-    var host = u.hostname.replace(/^www\./, "").replace(/^m\./, "");
-    if (host === "instagram.com") {
-      var m = /^\/(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/.exec(u.pathname);
-      if (!m) return null;
-      return { kind: "Instagram", src: "https://www.instagram.com/" + (m[1] === "reels" ? "reel" : m[1]) + "/" + m[2] + "/embed/" };
-    }
-    if (host === "facebook.com" || host === "fb.watch") {
-      return { kind: "Facebook", src: "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(raw) + "&show_text=false&width=320" };
-    }
-    return null;
-  }
-
-  function renderFilms() {
-    var row = $("[data-films]");
-    var note = $("[data-films-note]");
-    if (!row) return;
-    row.textContent = "";
-    var films = FILMS.map(function (f) { return embedSrc(f.url); }).filter(Boolean);
-    if (note) note.hidden = films.length > 0;
-    if (films.length) {
-      films.forEach(function (f) {
-        var card = el("div", "film");
-        var frame = el("iframe");
-        frame.src = f.src;
-        frame.loading = "lazy";
-        frame.title = t(UI.film) + " · " + f.kind;
-        frame.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share");
-        frame.setAttribute("allowfullscreen", "");
-        card.appendChild(el("span", "film-tag", f.kind));
-        card.appendChild(frame);
-        row.appendChild(card);
-      });
-      return;
-    }
-    for (var i = 0; i < 3; i++) {
-      var card = el("div", "film film--pending");
-      card.innerHTML = FILM_ICON;
-      card.appendChild(el("span", null, t(UI.pending)));
-      row.appendChild(card);
-    }
-  }
 
   /* ------------------------------------------------------------ Start */
 

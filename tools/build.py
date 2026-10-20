@@ -11,7 +11,10 @@ What it does:
      Refuses -copy files, the motorcade clips, the red-carpet clip, and the misnamed Deeksha file.
   2. Makes a poster frame for every clip so a preload="none" video is not a black box.
   3. Adds width and height to every image so the page does not jump while photographs load.
-  4. Checks the words against drive/index.html, the copy of record, in all three languages.
+  4. Checks that every line exists in English, Hindi and Bangla, and that no line reads like a
+     description of photographs ("not named", "no clock", "stamped"...). The words are the
+     organisers' account of the Pratyabartan Durga Puja (see tools/copy_v2.py), so the
+     first-draft report in drive/index.html is only compared on request: --check-source.
 """
 import argparse
 import re
@@ -53,6 +56,14 @@ EXPECTED_SOURCE_ONLY = {
 }
 
 FORBIDDEN_WORDS = ["Chaudhury", "Bhattacharjee", "Kashi Bharata", "Harshriya", "nine letters"]
+
+# Phrases from the first draft that read like someone describing photographs, not a site speaking.
+# The page is the organisers' own account of the Puja; these must not come back.
+OBSERVER_PHRASES = [
+    "not named", "no clock", "printed clock", "file time", "stamped", "printed on",
+    "bamboo pavilion", "in the pavilion", "this report", "words in anyone", "link to come",
+    "photographs made at", "नाम नहीं", "घड़ी नहीं", "নাম নেই", "ঘড়ি নেই", "ছাপা",
+]
 
 
 def ffmpeg_exe():
@@ -115,11 +126,21 @@ def strings_of(text: str) -> Strings:
     return p.finish()
 
 
-def check_copy(built: str) -> bool:
-    src = strings_of((DRIVE / "index.html").read_text(encoding="utf-8"))
+def check_copy(built: str, against_source: bool) -> bool:
     out = strings_of(built)
     ok = True
-    print("\nCopy check against drive/index.html")
+    print("\nCopy check")
+    page_text = " ".join(out.by_lang["en"] + out.by_lang["hi"] + out.by_lang["bn"]).lower()
+    for phrase in OBSERVER_PHRASES:
+        if phrase.lower() in page_text:
+            ok = False
+            print(f"  READS LIKE A PHOTO DESCRIPTION: '{phrase}'")
+    for l in ("en", "hi", "bn"):
+        print(f"  [{l}] {len(out.by_lang[l])} strings")
+    if not against_source:
+        return finish_checks(built, out, ok)
+    src = strings_of((DRIVE / "index.html").read_text(encoding="utf-8"))
+    print("  Against drive/index.html (first-draft copy of record):")
     for l in ("en", "hi", "bn"):
         s, o = set(src.by_lang[l]), set(out.by_lang[l])
         gone = s - o
@@ -136,6 +157,10 @@ def check_copy(built: str) -> bool:
             ok = False
             for x in unexpected:
                 print(f"      MISSING FROM PAGE: {x[:120]}")
+    return finish_checks(built, out, ok)
+
+
+def finish_checks(built, out, ok):
     if out.incomplete:
         ok = False
         for en, miss in out.incomplete:
@@ -156,6 +181,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default="site", help="output folder (default: site)")
     ap.add_argument("--media-base", default="", help="absolute URL that replaces media/ (Vercel Blob). Media is not copied.")
+    ap.add_argument("--check-source", action="store_true", help="also diff the words against drive/index.html (the first-draft report)")
     args = ap.parse_args()
 
     out_dir = (ROOT / args.out).resolve()
@@ -246,7 +272,7 @@ def main():
     if base:
         print(f"  media served from {base}/")
 
-    if not check_copy(html):
+    if not check_copy(html, args.check_source):
         print("\nCopy check FAILED")
         sys.exit(2)
     print("\nCopy check passed")
