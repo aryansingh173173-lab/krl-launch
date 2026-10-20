@@ -1010,18 +1010,33 @@ body { counter-reset: chapter; }
   aspect-ratio: var(--ar);
   background: #000;
 }
+/* Captions sit on the photograph: a glass card with a gold edge, bottom left.
+   On a clip it sits at the top, clear of the play controls. */
+.slide { position: relative; }
 .slide figcaption {
-  max-width: 46rem;
-  min-height: 3.2em;
-  margin: 1.2rem auto 0;
-  padding: 0 0.5rem;
-  font-size: 1rem;
-  line-height: 1.55;
-  text-align: center;
+  position: absolute;
+  left: clamp(0.7rem, 2vw, 1.25rem);
+  bottom: clamp(0.7rem, 2vw, 1.25rem);
+  z-index: 3;
+  max-width: min(34rem, calc(100% - 1.4rem));
+  margin: 0;
+  padding: 0.7rem 1rem 0.75rem 1.05rem;
+  border-left: 4px solid var(--gold);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(42, 0, 22, 0.84), rgba(150, 0, 66, 0.66));
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  backdrop-filter: blur(10px) saturate(1.3);
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 214, 10, 0.22);
+  color: #fff7fb;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  text-align: left;
+  pointer-events: none;
 }
-:root[lang="hi"] .slide figcaption, :root[lang="bn"] .slide figcaption { line-height: 1.8; }
-.js .slide figcaption { opacity: 0; transform: translateY(10px); transition: opacity 0.5s var(--ease), transform 0.6s var(--ease); }
-.js .slide.is-active figcaption { opacity: 1; transform: none; transition-delay: 0.15s; }
+.slide:has(video) figcaption { top: clamp(0.7rem, 2vw, 1.25rem); bottom: auto; }
+:root[lang="hi"] .slide figcaption, :root[lang="bn"] .slide figcaption { line-height: 1.7; }
+.js .slide figcaption { opacity: 0; transform: translate(-18px, 10px); transition: opacity 0.5s var(--ease), transform 0.7s var(--spring); }
+.js .slide.is-active figcaption { opacity: 1; transform: none; transition-delay: 0.25s; }
 .js .reel:not(.is-in) .reel-track { opacity: 0; transform: translateX(12%); }
 .js .reel .reel-track { transition: opacity 1s var(--ease), transform 1.3s var(--spring); }
 
@@ -1374,6 +1389,7 @@ main, .foot { transition: opacity 0.32s var(--ease); }
   .reel { margin-left: 0.6rem; margin-right: 0.6rem; border-radius: 26px; }
   .reel-track { --slide-w: 84vw; }
   .slide .frame { height: clamp(280px, 56vh, 540px); }
+  .slide figcaption { font-size: 0.86rem; padding: 0.5rem 0.75rem 0.55rem 0.8rem; border-radius: 12px; }
   .plate { border-radius: 26px; }
   .occasion .plate { margin-left: 0.6rem; margin-right: 0.6rem; }
   .plate .frame { height: min(70vh, 620px); }
