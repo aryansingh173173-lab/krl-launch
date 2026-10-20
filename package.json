@@ -1,0 +1,13 @@
+{
+  "name": "krl-launch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python tools/build.py",
+    "preview": "node tools/serve.mjs 5173",
+    "upload-media": "node tools/upload-media.mjs"
+  },
+  "devDependencies": {
+    "@vercel/blob": "^1.1.1"
+  }
+}

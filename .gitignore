@@ -1,0 +1,11 @@
+# Media and source documents stay out of git (two clips are over GitHub's 100 MB limit).
+drive/
+brief/
+site/
+dist/
+deploy/
+build-cache/
+node_modules/
+.vercel/
+.env*
+.gstack/
