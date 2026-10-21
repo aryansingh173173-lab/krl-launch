@@ -35,6 +35,11 @@ as `data-en` / `data-hi` / `data-bn` on each line; `tools/copy_v2.py` records th
 the first-draft report. `build.py` fails if a line is missing a language, or if photo-describing
 phrases ("not named", "no clock", "stamped", "bamboo pavilion") come back.
 
+## Instagram reels
+
+The section "The Puja on Instagram" (`#reels` in `src/index.html`) embeds visitors' 2026 reels of the
+Puja so they play on the page. To add one, copy an `ig-card` figure and change the reel id and handle.
+
 ## Going live (only when Shobh says so)
 
 1. Make a Vercel Blob public store and copy its read-write token.

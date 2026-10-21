@@ -923,6 +923,41 @@ body { counter-reset: chapter; }
   animation: spin 120s linear infinite;
 }
 
+/* Darshan: Dr Chaudhary before Ma Durga, set as a shrine. */
+.plate--darshan {
+  background:
+    radial-gradient(50% 60% at 50% 45%, rgba(255, 150, 30, 0.38), transparent 70%),
+    radial-gradient(80% 70% at 50% 50%, var(--plum-3), #1c000e 78%);
+  box-shadow: 0 0 0 2px rgba(255, 214, 10, 0.35), 0 50px 100px -40px rgba(255, 0, 110, 0.6);
+}
+.plate--darshan .frame { height: auto; aspect-ratio: 16 / 9; max-height: 82vh; }
+.plate--darshan .frame::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: min(90vh, 96vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 10, 0.4) 0%, rgba(255, 120, 40, 0.2) 40%, rgba(255, 0, 110, 0.1) 58%, transparent 72%);
+  filter: blur(12px);
+  animation: aarti 5s ease-in-out infinite;
+  pointer-events: none;
+}
+.plate--darshan .frame img {
+  border-radius: 16px;
+  box-shadow: 0 0 0 3px var(--gold), 0 0 50px -6px rgba(255, 214, 10, 0.7), 0 40px 70px -30px #000;
+}
+.plate--darshan figcaption {
+  max-width: 44rem;
+  font-family: var(--f-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+  color: var(--gold);
+}
+:root[lang="hi"] .plate--darshan figcaption, :root[lang="bn"] .plate--darshan figcaption { font-family: var(--f-text); font-weight: 700; }
+.occasion .plate--darshan { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+
 /* The letter floats on the well. */
 .plate--letter .frame { height: min(86vh, 980px); }
 .plate--letter .frame img {
@@ -1177,6 +1212,96 @@ body { counter-reset: chapter; }
 .js .sheet.is-in .roll li { opacity: 1; transform: none; }
 .js .sheet.is-in .roll li::after { animation: sheen 1.4s var(--ease) both; animation-delay: calc(var(--i, 0) * 170ms + 600ms); }
 
+/* ================================================================ The Puja on Instagram */
+
+.reels-sec {
+  --bg: var(--blush);
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding: clamp(4.5rem, 9vw, 7rem) 0 clamp(4.5rem, 8vw, 6.5rem);
+  background:
+    radial-gradient(45% 55% at 15% 20%, rgba(255, 0, 110, 0.18), transparent 70%),
+    radial-gradient(40% 50% at 90% 80%, rgba(255, 214, 10, 0.3), transparent 70%),
+    var(--blush);
+}
+.reels-sec::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: -25px;
+  height: 26px;
+  background: var(--blush);
+  -webkit-mask: radial-gradient(circle at 50% 100%, #000 24px, transparent 25px) 0 0 / 50px 26px repeat-x;
+  mask: radial-gradient(circle at 50% 100%, #000 24px, transparent 25px) 0 0 / 50px 26px repeat-x;
+  pointer-events: none;
+}
+.reels-intro { max-width: calc(var(--measure) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); text-align: center; }
+.reels-head {
+  margin: 0 0 0.6rem;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  line-height: 1.05;
+  color: var(--pink);
+  text-shadow: 3px 3px 0 var(--gold);
+}
+.reels-note { margin: 0; color: var(--ink-2); font-size: 1.05rem; }
+.ig-row {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+  margin-top: 2.5rem;
+  padding: 1.5rem var(--gutter) 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.ig-row > :first-child { margin-left: auto; }
+.ig-row > :last-child { margin-right: auto; }
+.ig-card {
+  flex: 0 0 min(306px, 82vw);
+  margin: 0;
+  scroll-snap-align: center;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.6s var(--spring);
+}
+.ig-card:nth-child(odd) { --tilt: -1.6deg; }
+.ig-card:nth-child(even) { --tilt: 1.4deg; }
+.ig-card:hover, .ig-card:focus-within { transform: rotate(0deg) translateY(-6px); }
+.ig-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: min(640px, 78vh);
+  padding: 6px;
+  border-radius: 30px;
+  background: var(--plum);
+  box-shadow: 0 30px 60px -28px rgba(140, 0, 60, 0.75);
+}
+.ig-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 3px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), var(--pink-hot), var(--gold), var(--pink), var(--gold-2), var(--pink-hot));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: spin-angle 5s linear infinite;
+}
+.ig-frame iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 24px; background: #fff; }
+.ig-card figcaption { margin-top: 0.9rem; text-align: center; font-size: 0.98rem; }
+.ig-card figcaption a {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--pink-hot), var(--pink-deep));
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 8px 18px -8px rgba(255, 0, 110, 0.8);
+}
+.js .ig-card[data-reveal-pop] { transition: opacity 0.7s var(--ease), transform 0.9s var(--spring); }
+
 /* ================================================================ Footer */
 
 .foot {
@@ -1394,7 +1519,7 @@ main, .foot { transition: opacity 0.32s var(--ease); }
   .occasion .plate { margin-left: 0.6rem; margin-right: 0.6rem; }
   .plate .frame { height: min(70vh, 620px); }
   .plate--durga .frame { height: min(78vh, 660px); }
-  .plate--welcome .frame, .plate--wide .frame { height: auto; }
+  .plate--welcome .frame, .plate--wide .frame, .plate--darshan .frame { height: auto; }
   .plate--letter .frame { height: auto; }
   .plate--letter .frame img { width: 100%; height: auto; }
   .roll { grid-template-columns: 1fr; }
